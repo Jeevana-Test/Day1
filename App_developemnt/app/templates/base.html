@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Task & Habit Tracker{% endblock %}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; text-decoration: none; font-weight: bold; }
+    .error { color: red; margin-bottom: 0.5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.8rem; text-align: left; vertical-align: middle; }
+    .desc-cell { max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    table.add-form td { border: none; padding: 0.2rem 0.4rem; }
+    .done-yes { text-decoration: line-through; color: #888; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/tasks">Tasks</a>
+    <a href="/habits">Habits</a>
+    <a href="/analytics">Analytics</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Edit Habit{% endblock %}
+{% block content %}
+<h1>Edit Habit</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="/habits/{{ habit.id }}/update">
+  <input type="text" name="name" value="{{ habit.name }}">
+  <input type="text" name="frequency" value="{{ habit.frequency }}">
+  <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/habits">Cancel</a>
+{% endblock %}

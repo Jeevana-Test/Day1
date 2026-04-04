@@ -1,0 +1,16 @@
+{
+  "testcases": [
+    {
+      "id": "TC001",
+      "status": "passed"
+    },
+    {
+      "id": "TC002",
+      "status": "failed"
+    },
+    {
+      "id": "TC003",
+      "status": "passed"
+    }
+  ]
+}

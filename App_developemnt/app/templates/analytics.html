@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h1>Analytics</h1>
+
+<h2>Tasks</h2>
+<table>
+  <tr>
+    <th>Total</th>
+    <th>Done</th>
+    <th>Pending</th>
+    <th>Done %</th>
+  </tr>
+  <tr>
+    <td id="total-tasks">{{ total_tasks }}</td>
+    <td>{{ done_count }}</td>
+    <td>{{ pending_count }}</td>
+    <td id="done-pct">{{ done_pct }}%</td>
+  </tr>
+</table>
+
+<h2>Habits</h2>
+<p>Total habits: <strong>{{ total_habits }}</strong></p>
+{% if top_habit %}
+<p>Top habit: <strong id="top-habit">{{ top_habit }}</strong></p>
+{% endif %}
+
+{% if habits %}
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Frequency</th>
+    <th>Streak</th>
+    <th>Last Check-in</th>
+  </tr>
+  {% for habit in habits %}
+  <tr>
+    <td>{{ habit.name }}</td>
+    <td>{{ habit.frequency }}</td>
+    <td>{{ habit.streak }}</td>
+    <td>{{ habit.last_checkin or "Never" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No habits tracked yet.</p>
+{% endif %}
+{% endblock %}

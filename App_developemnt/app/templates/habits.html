@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Habits{% endblock %}
+{% block content %}
+<h1>Habits</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="/habits">
+  <input type="text" name="name" placeholder="Habit name">
+  <input type="text" name="frequency" placeholder="Frequency (e.g. Daily)">
+  <button type="submit">Add Habit</button>
+</form>
+
+<br>
+
+{% if habits %}
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Frequency</th>
+    <th>Streak</th>
+    <th>Last Check-in</th>
+    <th>Actions</th>
+  </tr>
+  {% for habit in habits %}
+  <tr>
+    <td>{{ habit.id }}</td>
+    <td data-habit-name="{{ habit.name }}">{{ habit.name }}</td>
+    <td>{{ habit.frequency }}</td>
+    <td data-streak="{{ habit.name }}">{{ habit.streak }}</td>
+    <td>{{ habit.last_checkin or "Never" }}</td>
+    <td>
+      <form class="inline" method="POST"
+            action="/habits/{{ habit.id }}/checkin">
+        <button type="submit">Check in</button>
+      </form>
+      <a href="/habits/{{ habit.id }}/edit">Edit</a>
+      <form class="inline" method="POST"
+            action="/habits/{{ habit.id }}/delete">
+        <button type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No habits yet. Add one above.</p>
+{% endif %}
+{% endblock %}

@@ -19,3 +19,4 @@ def count_frequency(text):
     for word in text.split():
         frequency[word] = frequency.get(word, 0) + 1
     return frequency
+#in git create a new reposiory to push the all teh changes to the remote repositor .i pushed the code in to main but i need to create an ew remote repository the firrst py has to move to new                                

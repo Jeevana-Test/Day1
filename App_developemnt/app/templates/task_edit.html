@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Edit Task{% endblock %}
+{% block content %}
+<h1>Edit Task</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="/tasks/{{ task.id }}/update">
+  <table class="add-form">
+    <tr>
+      <td>
+        <label>Date<br>
+          <input type="date" name="task_date"
+                 value="{{ task.date }}">
+        </label>
+      </td>
+      <td>
+        <label>Jira ID<br>
+          <input type="text" name="jira_id"
+                 value="{{ task.jira_id or '' }}"
+                 style="width:120px">
+        </label>
+      </td>
+      <td>
+        <label>Title<br>
+          <input type="text" name="title"
+                 value="{{ task.title }}"
+                 style="width:200px">
+        </label>
+      </td>
+      <td>
+        <label>Status<br>
+          <select name="status">
+            {% for s in statuses %}
+            <option value="{{ s }}"
+              {% if task.status == s %}selected{% endif %}>
+              {{ s }}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4">
+        <label>Description<br>
+          <textarea name="description" rows="4"
+                    style="width:100%"
+          >{{ task.description or '' }}</textarea>
+        </label>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <button type="submit">Save Changes</button>
+      </td>
+    </tr>
+  </table>
+</form>
+
+<br>
+<a href="/tasks">Cancel</a>
+{% endblock %}
